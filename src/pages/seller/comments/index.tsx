@@ -26,7 +26,6 @@ const CommentsListPage = () => {
   const navigate = useNavigate();
 
   const isMobile = useMediaQuery(`(max-width: ${theme.breakpoints.sm})`);
-  const accentColor = theme.colors.blue[6];
 
   const openCommentReplyPage = (commentId: string) => {
     navigate(`/seller-dashboard/comments/${commentId}`);
@@ -67,7 +66,7 @@ const CommentsListPage = () => {
   return (
     <Stack>
       <Group justify="space-between" mb="lg">
-        <Title order={2} c={accentColor}>
+        <Title order={2} c={"green"}>
           Product Comments
         </Title>
         <Badge color="blue" size="lg" variant="filled">

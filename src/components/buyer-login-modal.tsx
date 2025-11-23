@@ -108,9 +108,6 @@ export function BuyerLoginModal() {
           </Text>
 
           <Group justify="space-between" align="center">
-            <Anchor href="#" size="sm" c="dimmed" underline="hover">
-              Forgot password?
-            </Anchor>
             <Text size="sm" c="dimmed">
               Don't have an account?{" "}
               <Anchor href="buyer-signup" underline="hover">

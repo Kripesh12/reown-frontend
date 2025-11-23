@@ -13,7 +13,7 @@ import {
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { useMutation } from "@tanstack/react-query";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { sellerAuthService } from "../../../../service/seller/authService";
 import { toast } from "sonner";
 import { handleError } from "../../../../hooks/useApiErrorHandler";
@@ -92,19 +92,14 @@ export function SellerLogin() {
                 {...form.getInputProps("password")}
               />
             </Stack>
-            <Group justify="space-between" mt="xs" mb="md">
-              <Link to={"/seller-forget-password"}>
-                <Anchor size="sm" href="#" c="gray.7" underline="always">
-                  Forgot password?
-                </Anchor>
-              </Link>
-            </Group>
+
             <Button
               type="submit"
               fullWidth
               radius="md"
               size="md"
               loading={isPending}
+              mt={20}
             >
               Login
             </Button>

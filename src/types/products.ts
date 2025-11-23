@@ -17,6 +17,17 @@ export interface Image {
   mimeType: string | null;
 }
 
+export interface ImageType {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  imageUrl: string;
+  sortOrder: number;
+  isPrimary: boolean;
+  fileSize: number | null;
+  mimeType: string | null;
+}
+
 export interface Seller {
   id: string;
   fullName: string;

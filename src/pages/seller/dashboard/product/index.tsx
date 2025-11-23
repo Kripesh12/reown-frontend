@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 import {
   Table,
@@ -28,7 +28,7 @@ import { ProductCardListMobile } from "./components/product-list-mobile";
 const ProductPage = () => {
   const { data, isLoading } = useGetMyProducts();
   const { mutate, isPending } = useDeleteProduct();
-
+  const navigate = useNavigate();
   const [opened, { open, close }] = useDisclosure(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
@@ -36,7 +36,7 @@ const ProductPage = () => {
   const isMobile = useMediaQuery(`(max-width: ${theme.breakpoints.sm})`);
 
   const handleEdit = (product: Product) => {
-    alert(`Edit product #${product.id}`);
+    navigate(`/seller-dashboard/edit-product/${product.id}`);
   };
 
   const handleDelete = (product: Product) => {
@@ -60,7 +60,7 @@ const ProductPage = () => {
   if (isLoading) {
     return <p>Loading....</p>;
   }
-
+  // edit-product/:productId
   return (
     <Stack>
       {/* Header Section */}

@@ -1,5 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { productService } from "../../service/seller/productService";
+import {
+  productService,
+  type EditProductRequest,
+} from "../../service/seller/productService";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { handleError } from "../useApiErrorHandler";
@@ -9,6 +12,23 @@ export function useGetAllProducts() {
   return useQuery({
     queryKey: ["products"],
     queryFn: productService.getAllProducts,
+  });
+}
+
+export function useEditProduct() {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: EditProductRequest }) =>
+      productService.editProduct(id, data),
+    onSuccess: () => {
+      toast.success("Product updated successfully");
+      queryClient.invalidateQueries({ queryKey: ["products"] });
+      queryClient.invalidateQueries({ queryKey: ["my-products"] });
+      navigate("/seller-dashboard/products");
+    },
+    onError: handleError,
   });
 }
 

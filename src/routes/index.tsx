@@ -20,6 +20,7 @@ import SellerChatList from "@/pages/seller/chats";
 import SellerChatPage from "@/pages/seller/chats/components/seller-chat";
 import CommentsListPage from "@/pages/seller/comments";
 import CommentReplyPage from "@/pages/seller/comments/components/comment-reply";
+import EditProductPage from "@/pages/seller/dashboard/product/components/edit-product";
 
 const router = createBrowserRouter([
   {
@@ -79,6 +80,10 @@ const router = createBrowserRouter([
       {
         path: "list-product",
         element: <ListNewProductPage />,
+      },
+      {
+        path: "edit-product/:productId",
+        element: <EditProductPage />,
       },
       {
         path: "settings",

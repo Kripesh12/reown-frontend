@@ -87,9 +87,6 @@ export function CommentSection({ productId }: CommentSectionProps) {
           setComment("");
           toast.success("Comment created!");
         },
-        onError: () => {
-          toast.error("Failed to create comment");
-        },
       }
     );
   };

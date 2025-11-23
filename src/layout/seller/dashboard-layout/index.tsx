@@ -13,8 +13,6 @@ import {
   ThemeIcon,
   Divider,
   Box,
-  ActionIcon,
-  Tooltip,
   Paper,
   Menu,
 } from "@mantine/core";
@@ -24,9 +22,7 @@ import {
   MdChat,
   MdInventory2,
   MdLogout,
-  MdNotifications,
   MdQuestionAnswer,
-  MdSearch,
 } from "react-icons/md";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 
@@ -109,16 +105,6 @@ export function DashboardLayout() {
           </Group>
 
           <Group gap="md">
-            <Tooltip label="Search">
-              <ActionIcon variant="subtle" color="gray" size="lg" radius="md">
-                <MdSearch size={20} />
-              </ActionIcon>
-            </Tooltip>
-            <Tooltip label="Notifications">
-              <ActionIcon variant="subtle" color="gray" size="lg" radius="md">
-                <MdNotifications size={20} />
-              </ActionIcon>
-            </Tooltip>
             <Menu shadow="md" width={200} position="bottom-end" offset={6}>
               <Menu.Target>
                 <Avatar
